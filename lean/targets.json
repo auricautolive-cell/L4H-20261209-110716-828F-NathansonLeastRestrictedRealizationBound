@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-110716-828F-NathansonLeastRestrictedRealizationBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine, for every pair of positive integers $h,k$, the least integer $N$ such that every cardinality in the restricted sumset size set $\\widehat R_{\\mathbb Z}(h,k)$ is realized by a $k$-element subset of $[0,N]$.\n\nFor a nonnegative integer $M$, let $S_{h,k}(M)$ be the finite set of cardinalities of restricted $h$-fold sumsets of $k$-element subsets of $[0,M]$. The Lean target asks for a proof that the least endpoint is given by the finite computation\n$$\nB(h,k)=\\left|\\{M\\in\\mathbb Z:0\\le M<(k-1)!,\\ S_{h,k}(M)\\ne S_{h,k}((k-1)!)\\}\\right|.\n$$\nSpecifically, prove that $[0,N]$ realizes all of $\\widehat R_{\\mathbb Z}(h,k)$ exactly when $N\\ge B(h,k)$. This requires realization at $B(h,k)$ and, for each smaller endpoint, a cardinality that occurs over the integers and is missing from the interval.",
+          "title": "Nathanson’s Problem 3 on the least bound for restricted sumset realizations",
+          "value": "The least endpoint measures the smallest interval that can realize the full restricted sumset size range. An exact finite computation also distinguishes a feasible endpoint from one that misses an attainable cardinality."
+        },
+        "zh": {
+          "statement": "对每对正整数 $h,k$，求最小的整数 $N$，使限制和集基数集合 $\\widehat R_{\\mathbb Z}(h,k)$ 中的每个基数都能由 $[0,N]$ 的某个 $k$ 元子集实现。\n\n对非负整数 $M$，记 $S_{h,k}(M)$ 为 $[0,M]$ 的所有 $k$ 元子集的 $h$ 重限制和集基数所成的有限集合。Lean 目标要求证明以下有限计算给出最小端点\n$$\nB(h,k)=\\left|\\{M\\in\\mathbb Z:0\\le M<(k-1)!,\\ S_{h,k}(M)\\ne S_{h,k}((k-1)!)\\}\\right|.\n$$\n具体要求证明，$[0,N]$ 能实现 $\\widehat R_{\\mathbb Z}(h,k)$ 中的全部基数，当且仅当 $N\\ge B(h,k)$。这要求证明端点 $B(h,k)$ 可行，并且每个更小的端点都遗漏至少一个在整数中可实现的基数。",
+          "title": "Nathanson 第 3 题：限制和集基数的最小统一实现上界",
+          "value": "最小端点给出实现全部限制和集基数所需的最短整数区间。精确的有限计算也能判定给定端点是否遗漏某个可实现的基数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "§2, printed and PDF p. 4, Problem 3, the least-bound clause inherited from Problem 2.",
+        "path": "README.md",
+        "prior_credit": "Nathanson poses the least-bound question in Problem 3 by analogy with Problem 2. Theorem 6 determines the size range and supplies a feasible endpoint of 2^(k−2) for h = 2 and k ≥ 2. The factorial-cutoff computation is the formulation used for the Lean target.",
+        "revision": "a6d0cd7858e141e12fffbbadfcd97b71b7763d28",
+        "sha256": "a7bd35ffe0a93bf9ea671459c28c5035042bcb18f06d50dc7fcd13077652818b"
+      },
+      "state": "preparing",
+      "target_digest": "b5ec1e7c643831ea23ed05521e2f38d0982752629d22e4afaa3ff28cb21114c9"
+    }
+  }
 }
