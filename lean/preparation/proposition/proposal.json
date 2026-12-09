@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a $k$-element set $A\\subseteq\\mathbb Z$, the restricted $h$-fold sumset is $\\widehat{hA}=\\{\\sum_{a\\in U}a:U\\subseteq A,\\ |U|=h\\}$. Equal sums are counted once.",
+      "id": "restricted-sumset",
+      "lean_fragment": "(A.powersetCard h).image (fun S => S.sum id)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\widehat R_{\\mathbb Z}(h,k)$ consists of all values of $|\\widehat{hA}|$ as $A$ varies over the $k$-element subsets of $\\mathbb Z$.",
+      "id": "global-spectrum",
+      "lean_fragment": "∀ (h k : ℕ), 0 < h → 0 < k → ∀ N : ℕ,\n    (∀ t : ℕ,\n      (∃ A : Finset ℤ, A.card = k ∧\n        (NathansonRestrictedRealization.restrictedSumset h A).card = t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $M$, let $S_{h,k}(M)$ be the finite set of cardinalities of restricted $h$-fold sumsets of $k$-element subsets of $[0,M]$.",
+      "id": "interval-spectrum",
+      "lean_fragment": "let interval := (Finset.range (N + 1)).image (fun a : ℕ => (a : ℤ))\n  (interval.powersetCard k).image (fun A => (NathansonRestrictedRealization.restrictedSumset h A).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(h,k)=\\left|\\{M\\in\\mathbb Z:0\\le M<(k-1)!,\\ S_{h,k}(M)\\ne S_{h,k}((k-1)!)\\}\\right|.",
+      "id": "factorial-cutoff-count",
+      "lean_fragment": "let cutoff := Nat.factorial (k - 1)\n  ((Finset.range cutoff).filter (fun N =>\n    NathansonRestrictedRealization.sizesAt h k N ≠\n      NathansonRestrictedRealization.sizesAt h k cutoff)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Specifically, prove that $[0,N]$ realizes all of $\\widehat R_{\\mathbb Z}(h,k)$ exactly when $N\\ge B(h,k)$. This requires realization at $B(h,k)$ and, for each smaller endpoint, a cardinality that occurs over the integers and is missing from the interval.",
+      "id": "least-endpoint",
+      "lean_fragment": "      t ∈ NathansonRestrictedRealization.sizesAt h k N) ↔\n    NathansonRestrictedRealization.candidate h k ≤ N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a6d0cd7858e141e12fffbbadfcd97b71b7763d28",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a finite computation for the endpoint at every positive h and k and asks for both attainment and minimality.",
+      "credit": "Melvyn B. Nathanson asks for a feasible endpoint and the least endpoint in Problem 3 by analogy with Problem 2. Theorem 6 supplies a feasible endpoint for h = 2 and k ≥ 2. The factorial cutoff and counting formula are the Lean formulation.",
+      "motivation": "The least uniform endpoint measures the smallest closed integer interval starting at zero that can realize the full restricted sumset size spectrum.",
+      "statement": "Determine, for every pair of positive integers $h,k$, the least integer $N$ such that every cardinality in the restricted sumset size set $\\widehat R_{\\mathbb Z}(h,k)$ is realized by a $k$-element subset of $[0,N]$.\n\nFor a nonnegative integer $M$, let $S_{h,k}(M)$ be the finite set of cardinalities of restricted $h$-fold sumsets of $k$-element subsets of $[0,M]$. The Lean target asks for a proof that the least endpoint is given by the finite computation\n$$\nB(h,k)=\\left|\\{M\\in\\mathbb Z:0\\le M<(k-1)!,\\ S_{h,k}(M)\\ne S_{h,k}((k-1)!)\\}\\right|.\n$$\nSpecifically, prove that $[0,N]$ realizes all of $\\widehat R_{\\mathbb Z}(h,k)$ exactly when $N\\ge B(h,k)$. This requires realization at $B(h,k)$ and, for each smaller endpoint, a cardinality that occurs over the integers and is missing from the interval.",
+      "title": "Nathanson’s Problem 3 on the least bound for restricted sumset realizations"
+    },
+    "zh": {
+      "contribution": "对每对正整数 h、k，目标给出端点的有限计算，要求证明所得端点可行且每个更小端点都不可行。",
+      "credit": "Melvyn B. Nathanson 在第 3 题沿用第 2 题的两个要求，分别求可行端点与最小端点。定理 6 给出 h = 2、k ≥ 2 的可行端点。阶乘截断与计数公式属于本次 Lean 表述。",
+      "motivation": "从零开始的整数闭区间要实现全部限制和集基数，最小端点给出该区间所需的长度。",
+      "statement": "对每对正整数 $h,k$，求最小的整数 $N$，使限制和集基数集合 $\\widehat R_{\\mathbb Z}(h,k)$ 中的每个基数都能由 $[0,N]$ 的某个 $k$ 元子集实现。\n\n对非负整数 $M$，记 $S_{h,k}(M)$ 为 $[0,M]$ 的所有 $k$ 元子集的 $h$ 重限制和集基数所成的有限集合。Lean 目标要求证明以下有限计算给出最小端点\n$$\nB(h,k)=\\left|\\{M\\in\\mathbb Z:0\\le M<(k-1)!,\\ S_{h,k}(M)\\ne S_{h,k}((k-1)!)\\}\\right|.\n$$\n具体要求证明，$[0,N]$ 能实现 $\\widehat R_{\\mathbb Z}(h,k)$ 中的全部基数，当且仅当 $N\\ge B(h,k)$。这要求证明端点 $B(h,k)$ 可行，并且每个更小的端点都遗漏至少一个在整数中可实现的基数。",
+      "title": "Nathanson 第 3 题：限制和集基数的最小统一实现上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-110716-828F-NathansonLeastRestrictedRealizationBound",
+  "review_scope": {
+    "boundary_cases": "For k = 1 the endpoint is zero. For h > k the size zero is realized once [0,N] contains a k-element set. At h = 1 or h = k the global spectrum is a singleton and the least endpoint is k − 1. At N = 0 the interval is {0}.",
+    "correspondence": {
+      "conclusion": "For every nonnegative endpoint N, every globally attained cardinality has a witness in [0,N] if and only if N is at least the finite count B(h,k). This gives attainment at B and excludes every smaller endpoint.",
+      "correspondence": "Taking the image of powersetCard by the sum operation identifies equal sums. Taking the cardinality image of the k-element subsets of [0,N] gives local realizability. The interval spectra grow by inclusion. Translation and a determinant argument show that every restricted sum collision pattern has a witness at the factorial cutoff. The failed endpoints before that cutoff are exactly those below the first successful endpoint, so the frozen count computes the requested least integer.",
+      "definitions": "The restricted sumset consists of the distinct sums of h-element subsets. The global spectrum takes their cardinalities over all k-element integer sets. The interval spectrum takes them over k-element subsets of the closed integer interval beginning at zero.",
+      "hypotheses": "The two parameters h and k are positive integers and the ambient group is ℤ. Feasible endpoints lie in ℕ because a negative endpoint produces the empty interval and k is positive.",
+      "reviewer": "site-review-x5GT6nrg_QZhIDrK3I2k3qhSCliJ0tFwYvcHjJVZQfY",
+      "scope": "The target is the exact minimum for every positive h and k in the restricted case. The first clause of Problem 3 asks for a feasible endpoint. Problem 2 uses ordinary sums and Problem 7 asks for a polynomial feasible endpoint for restricted double sums. The factorial computation is a formulation provided with the Lean target.",
+      "source_statement": "Melvyn B. Nathanson, arXiv:2411.02365v5, §2, PDF and printed p. 4, Problem 3, specifically the least-endpoint clause inherited from Problem 2. Section 1, pp. 1–2, supplies the definitions."
+    },
+    "dependencies": "Section 1 defines positivity, the interval and the spectra. Problems 2 and 3 specify the endpoint property and minimality. The factorial exhaustion proof uses an integer collision pattern, a compact minimum face, Cramer's rule and monotonicity of the interval spectrum.",
+    "domains": "Positive h and k in ℕ, endpoints N in ℕ, globally attainable cardinalities t in ℕ, and witnesses that are finite subsets of ℤ.",
+    "nonvacuity": "There are k-element integer sets for every positive k. If N + 1 is less than k then the local spectrum is empty while the global spectrum is nonempty. The factorial comparison also has nontrivial instances at h = 2 and k = 4.",
+    "preparer": "site-publication-a6d0cd7858e141e12fffbbadfcd97b71b7763d28",
+    "reviewer": "site-review-x5GT6nrg_QZhIDrK3I2k3qhSCliJ0tFwYvcHjJVZQfY",
+    "source_sha256": "a7bd35ffe0a93bf9ea671459c28c5035042bcb18f06d50dc7fcd13077652818b",
+    "target_digest": "b5ec1e7c643831ea23ed05521e2f38d0982752629d22e4afaa3ff28cb21114c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "§2, printed and PDF p. 4, Problem 3, the least-bound clause inherited from Problem 2.",
+    "path": "README.md",
+    "prior_credit": "Nathanson poses the least-bound question in Problem 3 by analogy with Problem 2. Theorem 6 determines the size range and supplies a feasible endpoint of 2^(k−2) for h = 2 and k ≥ 2. The factorial-cutoff computation is the formulation used for the Lean target.",
+    "revision": "a6d0cd7858e141e12fffbbadfcd97b71b7763d28",
+    "sha256": "a7bd35ffe0a93bf9ea671459c28c5035042bcb18f06d50dc7fcd13077652818b"
+  },
+  "source_digest": "a7bd35ffe0a93bf9ea671459c28c5035042bcb18f06d50dc7fcd13077652818b",
+  "sources": {
+    "README.md": {
+      "sha256": "a7bd35ffe0a93bf9ea671459c28c5035042bcb18f06d50dc7fcd13077652818b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Data.Int.Basic\nimport Mathlib.Data.Nat.Factorial.Basic\n\n/-- Sums of exactly `h` distinct elements of an integer finset. -/\ndef NathansonRestrictedRealization.restrictedSumset (h : ℕ) (A : Finset ℤ) : Finset ℤ :=\n  (A.powersetCard h).image (fun S => S.sum id)\n\n/-- Cardinalities realized by `k`-element sets in the integer interval `[0,N]`. -/\ndef NathansonRestrictedRealization.sizesAt (h k N : ℕ) : Finset ℕ :=\n  let interval := (Finset.range (N + 1)).image (fun a : ℕ => (a : ℤ))\n  (interval.powersetCard k).image (fun A => (NathansonRestrictedRealization.restrictedSumset h A).card)\n\n/-- Count the endpoints below the factorial cutoff that miss a size found at the cutoff. -/\ndef NathansonRestrictedRealization.candidate (h k : ℕ) : ℕ :=\n  let cutoff := Nat.factorial (k - 1)\n  ((Finset.range cutoff).filter (fun N =>\n    NathansonRestrictedRealization.sizesAt h k N ≠\n      NathansonRestrictedRealization.sizesAt h k cutoff)).card\n\n/-- Nathanson, arXiv:2411.02365v5, Problem 3, least bound clause. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (h k : ℕ), 0 < h → 0 < k → ∀ N : ℕ,\n    (∀ t : ℕ,\n      (∃ A : Finset ℤ, A.card = k ∧\n        (NathansonRestrictedRealization.restrictedSumset h A).card = t) →\n      t ∈ NathansonRestrictedRealization.sizesAt h k N) ↔\n    NathansonRestrictedRealization.candidate h k ≤ N\n",
+    "state": "preparing",
+    "target_digest": "b5ec1e7c643831ea23ed05521e2f38d0982752629d22e4afaa3ff28cb21114c9"
+  },
+  "target_id": "proposition"
+}
