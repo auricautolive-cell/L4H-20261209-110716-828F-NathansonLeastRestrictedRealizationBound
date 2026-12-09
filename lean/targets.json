@@ -24,6 +24,30 @@
           "value": "最小端点给出实现全部限制和集基数所需的最短整数区间。精确的有限计算也能判定给定端点是否遗漏某个可实现的基数。"
         }
       },
+      "review": {
+        "boundary_cases": "For k = 1 the endpoint is zero. For h > k the size zero is realized once [0,N] contains a k-element set. At h = 1 or h = k the global spectrum is a singleton and the least endpoint is k − 1. At N = 0 the interval is {0}.",
+        "correspondence": {
+          "conclusion": "For every nonnegative endpoint N, every globally attained cardinality has a witness in [0,N] if and only if N is at least the finite count B(h,k). This gives attainment at B and excludes every smaller endpoint.",
+          "correspondence": "Taking the image of powersetCard by the sum operation identifies equal sums. Taking the cardinality image of the k-element subsets of [0,N] gives local realizability. The interval spectra grow by inclusion. Translation and a determinant argument show that every restricted sum collision pattern has a witness at the factorial cutoff. The failed endpoints before that cutoff are exactly those below the first successful endpoint, so the frozen count computes the requested least integer.",
+          "definitions": "The restricted sumset consists of the distinct sums of h-element subsets. The global spectrum takes their cardinalities over all k-element integer sets. The interval spectrum takes them over k-element subsets of the closed integer interval beginning at zero.",
+          "hypotheses": "The two parameters h and k are positive integers and the ambient group is ℤ. Feasible endpoints lie in ℕ because a negative endpoint produces the empty interval and k is positive.",
+          "reviewer": "site-review-x5GT6nrg_QZhIDrK3I2k3qhSCliJ0tFwYvcHjJVZQfY",
+          "scope": "The target is the exact minimum for every positive h and k in the restricted case. The first clause of Problem 3 asks for a feasible endpoint. Problem 2 uses ordinary sums and Problem 7 asks for a polynomial feasible endpoint for restricted double sums. The factorial computation is a formulation provided with the Lean target.",
+          "source_statement": "Melvyn B. Nathanson, arXiv:2411.02365v5, §2, PDF and printed p. 4, Problem 3, specifically the least-endpoint clause inherited from Problem 2. Section 1, pp. 1–2, supplies the definitions."
+        },
+        "dependencies": "Section 1 defines positivity, the interval and the spectra. Problems 2 and 3 specify the endpoint property and minimality. The factorial exhaustion proof uses an integer collision pattern, a compact minimum face, Cramer's rule and monotonicity of the interval spectrum.",
+        "domains": "Positive h and k in ℕ, endpoints N in ℕ, globally attainable cardinalities t in ℕ, and witnesses that are finite subsets of ℤ.",
+        "evidence": {
+          "audit_sha256": "75df860d52a88098e875add555af9b09c3c5222fd36f8462d532838e1eccd033",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7699710c86cdf15284cec79bf067c9e430391afbbf73ddd431e6975ee7e89f07"
+        },
+        "nonvacuity": "There are k-element integer sets for every positive k. If N + 1 is less than k then the local spectrum is empty while the global spectrum is nonempty. The factorial comparison also has nontrivial instances at h = 2 and k = 4.",
+        "preparer": "site-publication-a6d0cd7858e141e12fffbbadfcd97b71b7763d28",
+        "reviewer": "site-review-x5GT6nrg_QZhIDrK3I2k3qhSCliJ0tFwYvcHjJVZQfY",
+        "source_sha256": "a7bd35ffe0a93bf9ea671459c28c5035042bcb18f06d50dc7fcd13077652818b",
+        "target_digest": "b5ec1e7c643831ea23ed05521e2f38d0982752629d22e4afaa3ff28cb21114c9"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "a6d0cd7858e141e12fffbbadfcd97b71b7763d28",
         "sha256": "a7bd35ffe0a93bf9ea671459c28c5035042bcb18f06d50dc7fcd13077652818b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b5ec1e7c643831ea23ed05521e2f38d0982752629d22e4afaa3ff28cb21114c9"
     }
   }
