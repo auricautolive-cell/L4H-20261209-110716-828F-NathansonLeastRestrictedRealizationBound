@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For h > k the powersetCard finset is empty. For h = k it consists of A alone. For h = 1 the image is A.",
+      "clause": "restricted-sumset",
+      "conclusion": "The finset cardinality counts the same distinct restricted sum values as the definition on the first page of the paper.",
+      "definitions": "The operation powersetCard h selects subsets of exactly h elements and the image stores the distinct values of their integer sums.",
+      "dependencies": "The mathematical definition is in §1 on p. 1. The Lean implementation uses the finite powerset of given cardinality, integer addition, and finset image.",
+      "hypotheses": "The outer target uses this operation on sets of cardinality k. Each summand is selected as an element of a subset and thus used once.",
+      "nonvacuity": "For A = {0,1,2,3} and h = 2 the pairs {0,3} and {1,2} have equal sums and contribute only one value.",
+      "quantifiers": "For each positive h and each input finite integer set A the image ranges over every h-element subset of A.",
+      "scope_and_credit": "This is Nathanson's restricted sumset operation on ℤ. The ordinary operation used in Problem 2 permits repeated choices of the same summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h > k the global spectrum is {0}. At h = 1 it is {k}, and at h = k it is {1}. Each statement uses a k-element integer witness.",
+      "clause": "global-spectrum",
+      "conclusion": "The implication on t requires exactly all the cardinalities of the restricted sumsets that occur globally for h and k.",
+      "definitions": "A witness is a Finset ℤ whose cardinality is k and whose restricted sumset cardinality is t. Existential membership avoids imposing any common witness across different sizes.",
+      "dependencies": "The set R-hat over an additive abelian group is defined on p. 2. Problem 3 specializes the group to ℤ by analogy with the preceding paragraph.",
+      "hypotheses": "The assumptions 0 < h and 0 < k match the paper's positive parameters. Every witness A is allowed arbitrary integer coordinates.",
+      "nonvacuity": "The set {0,…,k−1} exists for every positive k, so the global spectrum always contains at least one t.",
+      "quantifiers": "For every positive h and k, each natural t with a k-element integer witness must be realized in the interval under the feasibility predicate.",
+      "scope_and_credit": "This quantifier uses the integer restricted size spectrum in Nathanson's Problem 3. Problem 1 asks for spectra of more general groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the interval is {0}. When N + 1 < k there are zero k-element subsets and the local spectrum is empty.",
+      "clause": "interval-spectrum",
+      "conclusion": "Membership in sizesAt is equivalent to the existence of a k-element interval witness with the stipulated restricted sumset cardinality.",
+      "definitions": "Finset.range (N + 1) consists of the naturals up to and including N. The injective cast to integers gives the entire closed integer interval.",
+      "dependencies": "Section 1 defines the closed integer interval. Problem 2 and the analogue in Problem 3 use an existential interval witness for each attainable size.",
+      "hypotheses": "The endpoint N is shared by all realizable t at fixed h and k. The choice of a k-element subset may depend on t.",
+      "nonvacuity": "At N = k − 1 the interval itself is a witness for a local size. For h = 2 and k = 4 the local spectrum grows from {5} at N = 3 to {5,6} at N = 4.",
+      "quantifiers": "For each nonnegative endpoint N, a size belongs to the finite image exactly when at least one k-element subset of [0,N] realizes it.",
+      "scope_and_credit": "The name sizesAt belongs to the formalization. Its interval witness predicate instantiates Nathanson's p. 4 requirement for restricted sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the cutoff is 1 and no smaller endpoint has a differing spectrum. If all endpoints below the cutoff have differing spectra then candidate equals the cutoff.",
+      "clause": "factorial-cutoff-count",
+      "conclusion": "The cutoff spectrum is globally exhaustive by compression of restricted collision patterns. Monotonicity makes the unequal spectra occur on an initial segment of the endpoints.",
+      "definitions": "The cardinality of the filtered range of endpoints gives the displayed finite count. At positive k the natural subtraction in k − 1 agrees with integer subtraction.",
+      "dependencies": "The cutoff proof requires sorting, translation, active independent constraints at a polyhedral vertex, Cramer's rule, and the determinant expansion bound. The count uses inclusion of spectra for nested intervals.",
+      "hypotheses": "Each comparison uses the same h and k. The cutoff uses the determinant bound for h-subset sum differences with coefficients in {−1,0,1}.",
+      "nonvacuity": "The filtered range can be nonempty. For k = 2 and h = 2, the unique endpoint below the cutoff is 0 and its spectrum is empty, so the count is 1.",
+      "quantifiers": "For fixed positive h and k, candidate counts every natural M strictly below (k − 1)! whose local spectrum differs from the one at the cutoff.",
+      "scope_and_credit": "The factorial cutoff and the counting formula are contributions of the present formulation. Nathanson poses the least-endpoint question and supplies a feasible bound in the double-sumset case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1, the least endpoint is 0. For h > k, all realized sizes are zero and feasibility holds exactly at endpoints at least k − 1.",
+      "clause": "least-endpoint",
+      "conclusion": "The reverse implication at N = candidate proves attainment. The forward implication excludes every smaller feasible N, so a globally attainable size must be missing at each smaller endpoint.",
+      "definitions": "The left side is universal coverage of global sizes by the local spectrum. The right side is the inclusive comparison of the candidate and the endpoint.",
+      "dependencies": "The least-endpoint clause follows the wording of Problem 2 as inherited by Problem 3. The threshold equivalence in the proposed answer uses the filtration of spectra through the exhaustive cutoff.",
+      "hypotheses": "The witness sets have exactly k elements. Since k is positive and some global size exists, every negative integer endpoint is infeasible.",
+      "nonvacuity": "All endpoints with fewer than k available integers fail coverage. Endpoints at or above the factorial cutoff cover every attainable size by the collision-preserving construction.",
+      "quantifiers": "The biconditional applies to every natural endpoint N for every pair of positive h and k. Its feasibility side ranges over every globally attainable t.",
+      "scope_and_credit": "The optimization is credited to Nathanson's Problem 3. The double-sumset bounds in Theorem 6 and the related later result provide sufficient endpoints in their stated ranges.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7699710c86cdf15284cec79bf067c9e430391afbbf73ddd431e6975ee7e89f07",
+  "repository": "lean4human/L4H-20261209-110716-828F-NathansonLeastRestrictedRealizationBound",
+  "reviewer_operation": "site-review-x5GT6nrg_QZhIDrK3I2k3qhSCliJ0tFwYvcHjJVZQfY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source gives the h-distinct-summand definition on p. 1, the positive-parameter spectrum and h > k convention on p. 2, and the restricted analogue of the two endpoint questions in §2 on p. 4. The complete least-endpoint obligation consists of feasibility at the specified endpoint and failure at every smaller endpoint. Monotonicity supplies feasibility at every larger endpoint. Global cardinalities are quantified over all k-element integer sets, and a negative endpoint cannot realize any of them. The factorial-cutoff count is an explicit finite answer supplied by the formalization. A determinant bound makes the cutoff exhaustive, and monotonicity makes the count the first feasible endpoint. The original author's credit applies to the question and to the double-sumset result in Theorem 6.",
+  "source_digest": "a7bd35ffe0a93bf9ea671459c28c5035042bcb18f06d50dc7fcd13077652818b",
+  "target_id": "proposition"
+}
