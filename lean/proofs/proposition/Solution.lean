@@ -410,7 +410,7 @@ private theorem compressOrdering {d : ℕ} (w : Fin (d+2) → ℤ) (hw : StrictM
   let A := orderingMatrix w
   let b := orderingRhs w
   let F := feasible (A.map ((↑) : ℤ → ℝ)) (fun r => (b r : ℝ))
-  obtain ⟨init, hini, hI⟩ := initialOrderingPoint w hw
+  obtain ⟨_, hini, hI⟩ := initialOrderingPoint w hw
   obtain ⟨v, hv, hvpos⟩ := extremeAtMaximum F (orderingCompact w hw) (Fin.last d) hini
   obtain ⟨D, hD, hDle, y, hy⟩ := scaledIntegerPoint A b hv (orderingMatrix_small w)
   have hDr : (0 : ℝ) < D := by exact_mod_cast hD
